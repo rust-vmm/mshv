@@ -213,12 +213,12 @@ impl Mshv {
         };
 
         if assignable_supported {
-            #[cfg(not(target_arch = "aarch64"))]
             // SAFETY: access union fields
             unsafe {
-                features
-                    .__bindgen_anon_1
-                    .set_flush_guest_physical_address_space(1);
+                let feature_bits = &mut features.__bindgen_anon_1;
+                #[cfg(not(target_arch = "aarch64"))]
+                feature_bits.set_flush_guest_physical_address_space(1);
+                feature_bits.set_extended_processor_masks(1);
             }
             // Intersect our default mask with the hypervisor-advertised set of
             // assignable synthetic features. The property is in the extended range
