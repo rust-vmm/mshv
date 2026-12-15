@@ -18198,6 +18198,14 @@ impl Default for mshv_run_vp {
         }
     }
 }
+#[repr(C)]
+#[derive(Debug, Default, Copy, Clone, PartialOrd, Ord, PartialEq, Eq)]
+pub struct mshv_complete_intercept {
+    pub data_size: __u32,
+    pub reserved: __u32,
+    pub data: __u64,
+}
+
 pub const MSHV_DEV_TYPE_VFIO: _bindgen_ty_12 = 0;
 pub const MSHV_DEV_TYPE_MAX: _bindgen_ty_12 = 1;
 pub type _bindgen_ty_12 = ::std::os::raw::c_uint;

@@ -13,7 +13,6 @@ use std::os::unix::io::{AsRawFd, RawFd};
 use std::slice;
 use vmm_sys_util::errno;
 use vmm_sys_util::ioctl::ioctl_with_mut_ref;
-#[cfg(target_arch = "x86_64")]
 use vmm_sys_util::ioctl::ioctl_with_ref;
 
 // Macro for setting up multiple 64 bit registers together
@@ -1343,6 +1342,16 @@ impl VcpuFd {
     pub fn set_vp_state_ioctl(&self, state: &mshv_get_set_vp_state) -> Result<()> {
         // SAFETY: IOCTL call with correct types
         let ret = unsafe { ioctl_with_ref(self, MSHV_SET_VP_STATE(), state) };
+        if ret != 0 {
+            return Err(errno::Error::last().into());
+        }
+        Ok(())
+    }
+    #[cfg(target_arch = "aarch64")]
+    /// Complete intercept
+    pub fn complete_intercept_ioctl(&self, payload: &mshv_complete_intercept) -> Result<()> {
+        // SAFETY: IOCTL call with correct types
+        let ret = unsafe { ioctl_with_ref(self, MSHV_COMPLETE_INTERCEPT(), payload) };
         if ret != 0 {
             return Err(errno::Error::last().into());
         }
